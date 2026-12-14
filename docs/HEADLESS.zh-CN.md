@@ -1,0 +1,114 @@
+# 可选无头配置指南
+
+[English](HEADLESS.md) | [简体中文](HEADLESS.zh-CN.md)
+
+本指南适用于需要在没有显示器或 HDMI 欺骗器的情况下重启，并自动恢复远程桌面的 Mac。**正常安装 Aspectra 或日常使用远程桌面并不需要执行本指南。**
+
+不要仅因为安装了 Aspectra 就修改磁盘加密或登录安全设置。请根据自己的安全要求选择以下方案。
+
+## 选择方案
+
+### 保留 FileVault
+
+远程桌面软件无法在 FileVault 预启动解锁界面运行，Aspectra 也无法在该阶段创建虚拟屏。HDMI 欺骗器只模拟显示器，不能采集画面或注入键盘鼠标输入。
+
+保留 FileVault 时，重启需采用以下方式之一：
+
+- 在 Mac 旁边使用键盘和显示器输入 FileVault 密码；
+- 使用带 HDMI 采集和 USB HID 的硬件 KVM over IP；
+- 在没有物理访问或恢复手段时避免重启。
+
+### 允许纯软件无人值守重启
+
+如果完成以下配置，Mac 可以在重启后自动进入用户桌面：
+
+1. 关闭 FileVault；
+2. 开启自动登录；
+3. 保持远程桌面服务和 Aspectra 自动启动。
+
+> **安全代价**：关闭 FileVault 会解除磁盘加密；自动登录使能物理接触 Mac 的人直接进入所选账户。请只在物理环境可信、接受这些风险时使用。
+
+后续章节描述这套可选配置。
+
+## 1. 关闭 FileVault
+
+1. 打开“系统设置 → 隐私与安全性 → FileVault”。
+2. 点击“关闭…”，输入管理员密码，再确认“关闭加密”。
+3. 解密期间保持 Mac 通电，不要强制关机，等待解密完成。
+
+验证：
+
+```bash
+fdesetup status
+```
+
+结果必须为 `FileVault is Off`，不能只是 `Decryption in progress`。
+
+## 2. 开启自动登录
+
+1. 打开“系统设置 → 用户与群组”。
+2. 找到“自动登录 / Automatic log in”。
+3. 选择远程控制所使用的账户，输入该账户密码。
+
+如果选项为灰色，通常是 FileVault 尚未完全关闭或解密未完成，也可能是设备受到管理策略限制。
+
+检查当前自动登录账户：
+
+```bash
+defaults read /Library/Preferences/com.apple.loginwindow autoLoginUser
+```
+
+自动登录只影响启动，不会取消锁屏。仍可在“系统设置 → 锁定屏幕”中要求睡眠或屏保后立即输入密码，也可按 **Control + Command + Q** 手动锁屏。
+
+## 3. 检查启动配置
+
+- 在远程桌面软件中启用“随系统启动/开机自启”和“无人值守访问”，设置访问密码，允许远程控制，并保留“屏幕录制”“辅助功能”等系统权限。
+- 保持 Aspectra 及其用户 LaunchAgent 已安装，`autoMain` 建议为 `true`。
+- 在没有其他显示器的机器上，不要从菜单退出 Aspectra；退出会移除虚拟屏。
+
+检查登录项和 Aspectra：
+
+```bash
+osascript -e 'tell application "System Events" to get the name of every login item'
+launchctl print "gui/$(id -u)/com.cheng.Aspectra"
+```
+
+登录项中应包含你使用的远程桌面软件，Aspectra 应显示 `state = running`。这些检查只能证明配置存在，不能证明完整启动到远程桌面的流程已经通过。
+
+## 4. 设置断电后来电自动开机
+
+图形界面：
+
+1. 打开“系统设置 → 能耗”。
+2. 开启“断电后自动开机 / Start up automatically after a power failure”。
+
+也可使用终端（需要管理员密码）：
+
+```bash
+sudo pmset -a autorestart 1
+```
+
+验证：
+
+```bash
+pmset -g | grep autorestart
+```
+
+应输出 `autorestart 1`。
+
+此设置用于**异常断电后恢复供电时自动启动**，不代表正常关机后也会自动开机。不要把智能插座直接断电当作日常重启方式。路由器和交换机也必须恢复供电，远程访问才能恢复；可靠性要求较高时建议使用 UPS。
+
+## 5. 做真实重启验收
+
+**开发机验证状态**：正常冷重启后的自动登录、LaunchAgent 启动、虚拟屏创建和远程桌面重连均已验证通过；受控断电恢复也已验证，恢复供电后 Mac 自动启动并恢复远程连接。
+
+以上配置本身并不能证明完整流程已在你的机器上通过。依赖无人值守使用前，请完成以下验收：
+
+1. 保存工作，并确认远程无法恢复时有现场恢复手段。
+2. 正常重启。
+3. 等待自动登录后约 1–2 分钟。
+4. 使用远程桌面客户端连接。
+5. 验证 `Aspectra` 虚拟屏、预期分辨率、HiDPI backing 和主屏状态。
+6. 如果连接失败，检查 `pgrep -fl Aspectra`、`system_profiler SPDisplaysDataType` 以及远程桌面服务状态。
+
+只有完成该测试，才能把这套配置视为已验证可用于无人值守场景。如需额外做受控断电测试，必须先在具备数据丢失恢复条件时进行。

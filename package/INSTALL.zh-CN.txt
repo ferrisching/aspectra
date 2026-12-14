@@ -1,0 +1,31 @@
+Aspectra 1.0.0 — 安装说明
+
+[English](INSTALL.txt) | [简体中文](INSTALL.zh-CN.txt)
+
+1. 双击 Install.command。
+   第一次运行时若被 Gatekeeper 拦截：右键 Install.command → 打开。
+
+2. 安装内容：
+   - App: ~/Applications/Aspectra.app
+   - 登录自启: ~/Library/LaunchAgents/com.cheng.Aspectra.plist
+   - 配置: ~/Library/Application Support/Aspectra/config.json
+
+3. 安装后菜单栏会出现当前分辨率，虚拟屏自动设为主屏。
+
+4. 切换分辨率：
+   open -g "aspectra://set/1920x1200"
+   open -g "aspectra://set/3840x2400"   # 4K 16:10
+   open -g "aspectra://set/2160x3840"   # 4K 竖屏
+   也可以直接用菜单栏。
+
+5. 卸载：双击 Uninstall.command。
+
+6. 如果 App 被系统隔离（下载的 DMG 可能出现），请仅在信任来源时打开：
+   优先右键 Aspectra.app → 打开；高级用户也可执行
+   xattr -dr com.apple.quarantine "$HOME/Applications/Aspectra.app"
+
+7. 本 App 使用 macOS 私有 API 创建虚拟屏，未上架 App Store；
+   macOS 大版本升级后需重新验证；退出 App 或注销会移除虚拟屏。
+
+8. 无人值守重启、自动登录和断电后来电自动开机属于可选高级配置，并非安装必需步骤。
+   详细步骤、安全说明和验收命令见 docs/HEADLESS.zh-CN.md。

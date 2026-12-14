@@ -1,0 +1,31 @@
+Aspectra 1.0.0 — Installation Instructions
+
+[English](INSTALL.txt) | [简体中文](INSTALL.zh-CN.txt)
+
+1. Run Install.command.
+   If Gatekeeper blocks it the first time, right-click Install.command and choose Open.
+
+2. The installer creates:
+   - App: ~/Applications/Aspectra.app
+   - Login launch: ~/Library/LaunchAgents/com.cheng.Aspectra.plist
+   - Configuration: ~/Library/Application Support/Aspectra/config.json
+
+3. After installation, the menu bar shows the Aspectra icon and current logical resolution.
+   The virtual display is created automatically and is made the main display by default.
+
+4. Switch resolutions from the menu bar, or use:
+   open -g "aspectra://set/1920x1200"
+   open -g "aspectra://set/3840x2400"   # 4K 16:10
+   open -g "aspectra://set/2160x3840"   # 4K portrait
+
+5. To uninstall, run Uninstall.command. The virtual display disappears when the app quits.
+
+6. Gatekeeper: the app is ad-hoc signed and not notarized. Only open it if you trust the source.
+   Prefer right-clicking the app and choosing Open. Advanced users can alternatively run:
+   xattr -dr com.apple.quarantine "$HOME/Applications/Aspectra.app"
+
+7. Aspectra uses a private macOS API to create a virtual display and is not distributed through the App Store.
+   Revalidate after a macOS upgrade. Quitting the app or logging out removes the virtual display.
+
+8. Optional unattended reboot and power-restoration configuration is documented in docs/HEADLESS.md.
+   Those security changes are not required for normal installation.
