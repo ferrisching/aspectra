@@ -1,51 +1,62 @@
-# Aspectra — HiDPI Virtual Displays for Headless Macs
+# Aspectra
 
-[English](README.md) | [简体中文](README.zh-CN.md)
+<p align="center">
+  <img src="docs/images/social-preview.png" width="1000" alt="Aspectra — HiDPI virtual displays for headless Macs">
+</p>
 
-<p align="center"><img src="Resources/AppIcon-1024.png" width="140" alt="Aspectra icon"></p>
+<p align="center">
+  <a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a>
+</p>
 
-Aspectra is a macOS menu-bar utility that creates a virtual display with **custom aspect ratios and HiDPI (2x) rendering**. It gives remote desktop software a sharp, correctly proportioned display without relying on the limited modes of an HDMI dummy plug.
+<p align="center">
+  <a href="https://github.com/ferrisching/aspectra/releases"><img src="https://img.shields.io/github/v/release/ferrisching/aspectra?display_name=tag" alt="Latest release"></a>
+  <img src="https://img.shields.io/badge/macOS-14%2B-blue" alt="macOS 14 or later">
+  <img src="https://img.shields.io/badge/Apple%20Silicon-arm64-black" alt="Apple Silicon">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green" alt="MIT license"></a>
+</p>
+
+Create a sharp, correctly proportioned remote desktop on a headless Mac — **without an HDMI dummy plug**. Aspectra lives in the menu bar and creates custom virtual displays with **HiDPI (2x) rendering**.
+
+## Download
+
+### [Download Aspectra 1.0.0 for macOS](https://github.com/ferrisching/aspectra/releases/download/v1.0.0/Aspectra-1.0.0.dmg)
+
+[ZIP package](https://github.com/ferrisching/aspectra/releases/download/v1.0.0/Aspectra-1.0.0.zip) · [SHA256 checksums](https://github.com/ferrisching/aspectra/releases/download/v1.0.0/SHA256SUMS-1.0.0.txt) · [Release notes](https://github.com/ferrisching/aspectra/releases/tag/v1.0.0)
+
+**Requirements:** macOS 14 or later · Apple Silicon · Free and open source under MIT.<br>
+**Validated configuration:** macOS 27.2.1 on Apple Silicon; other macOS versions and Intel Macs have not been verified.
+
+> **Gatekeeper note:** the current release is ad-hoc signed and not notarized. On first launch, right-click `Install.command` and choose **Open**. Only install software from sources you trust.
+
+## Why Aspectra?
+
+| | Aspectra | HDMI dummy plug |
+| --- | --- | --- |
+| Extra hardware | **None** | Required |
+| Resolution and aspect ratio | Custom, from 1:2 to 3.6:1 | Fixed or model-dependent |
+| HiDPI | 2x for every mode exposed by the app | Depends on the plug and GPU |
+| Portrait and ultrawide layouts | Built in | Depends on the plug |
+| Cost | **Free, MIT-licensed** | Hardware purchase |
 
 ## Features
 
-- Arbitrary aspect ratios from **1:2 to 3.6:1**, including 16:10, 16:9, 21:9, 32:9, portrait, and square layouts.
-- HiDPI rendering for every mode exposed by the app.
-- Logical resolutions from **800×600** up to the **4K-class envelope** (long side ≤3840, total pixels ≤3840×2400).
-- Supports **3840×2160**, **3840×2400**, **2160×3840**, and **2880×2880**.
-- Menu-bar mode switching, custom resolutions, presets, and `aspectra://` automation.
-- Optional automatic main-display behavior and per-user login launch.
+- **Custom HiDPI displays:** logical resolutions from 800×600 up to a 4K-class envelope.
+- **Flexible layouts:** 16:10, 16:9, 21:9, 32:9, portrait, and square.
+- **4K-class presets:** 3840×2160, 3840×2400, 2160×3840, and 2880×2880.
+- **Menu-bar control:** switch modes, add custom resolutions, or hide the resolution label.
+- **Automation:** `aspectra://` URL commands and per-user login launch.
+- **English and Chinese UI:** English by default, Simplified Chinese under **Language**.
 
-## Requirements and Compatibility
+## Install and Start
 
-- **Target requirement: macOS 14 or later**. Only the configuration below has been validated; support across that entire range is not claimed.
-- Validated on **Apple Silicon with macOS 27.2.1**. Intel Macs and older macOS versions have not been verified.
-- Uses the private CoreGraphics `CGVirtualDisplay` API, so compatibility with future macOS releases is not guaranteed.
-- The menu UI defaults to **English**, with **Simplified Chinese** available under **Language**. **Show Resolution** controls whether the current resolution appears next to the menu-bar icon and is enabled by default.
-- One mainstream remote desktop client has been validated in the test environment. Compatibility with other clients and configurations may vary.
+1. Download and mount the DMG.
+2. Run **`Install.command`**. If Gatekeeper blocks it, right-click and choose **Open**.
+3. Open the Aspectra menu-bar item and choose a resolution.
+4. Connect with your remote desktop client and select `Aspectra` if the client asks for a display.
 
-## Download and Install
+The installer copies the app to `~/Applications/Aspectra.app` and enables per-user login launch. No administrator privileges are required. To remove it, run **`Uninstall.command`** from the DMG.
 
-Download **`Aspectra-1.0.0.dmg`** from the project’s **[GitHub Releases](https://github.com/ferrisching/aspectra/releases)** page.
-
-1. Mount the DMG.
-2. Run **`Install.command`**.
-3. If Gatekeeper blocks it, right-click `Install.command` and choose **Open**.
-4. After installation, the menu bar shows the Aspectra icon and current logical resolution.
-
-The installer copies the app to `~/Applications/Aspectra.app` and installs the per-user LaunchAgent `com.cheng.Aspectra`. No administrator privileges are required.
-
-To remove Aspectra, run **`Uninstall.command`** from the DMG. The virtual display disappears when the app quits.
-
-> The app is currently **ad-hoc signed and not notarized**. Only open it if you trust the source. If you need the advanced quarantine workaround, see the troubleshooting notes in `INSTALL.txt`; right-clicking and choosing Open is preferred.
-
-## Quick Start
-
-1. Launch Aspectra. It creates the virtual display and, by default, makes it the macOS main display.
-2. Open the menu-bar item and choose a resolution.
-3. Use **Custom Resolution…** to enter another logical width × height, or **Add Common Resolution** to add a preset.
-4. Connect with your remote desktop client. If necessary, select `Aspectra` in the client’s display list.
-
-Switch modes from Terminal while the app is running:
+Switch resolutions from Terminal while the app is running:
 
 ```bash
 open -g "aspectra://set/1920x1200"
@@ -54,17 +65,29 @@ open -g "aspectra://set/3840x2400"   # 4K 16:10
 open -g "aspectra://set/2160x3840"   # 4K portrait
 ```
 
-## Resolution Limits and Configuration
+## Compatibility and Validation
+
+- **Target requirement:** macOS 14 or later. Only Apple Silicon with **macOS 27.2.1** has been validated; Intel Macs and older macOS versions have not been verified.
+- **Remote desktop:** one mainstream remote desktop client has been validated. Other clients and display arrangements may behave differently.
+- **Headless recovery:** both a normal cold reboot and controlled power-loss recovery have been validated on the development Mac, including automatic startup and remote-desktop reconnection.
+- **Private API:** Aspectra uses CoreGraphics `CGVirtualDisplay`; future macOS releases may require changes.
+
+For everyday remote use, **1680×1050 to 2560×1440** is usually more practical than 4K HiDPI, which can require roughly 33–37 million backing pixels.
+
+## Configuration
 
 | Item | Default behavior |
 | --- | --- |
 | Minimum | 800×600; short side ≥600 and long side ≥800 |
-| Maximum | Long side ≤3840 and total pixels ≤9,216,000 (3840×2400) |
+| Maximum | Long side ≤3840 and total pixels ≤9,216,000 |
 | Aspect ratio | 1:2 to 3.6:1, configurable |
-| Rendering | All exposed modes use 2x HiDPI; unavailable HiDPI modes are rejected |
+| Rendering | All exposed modes use 2x HiDPI |
 | Default mode | 1680×1050 |
 
 Configuration file: `~/Library/Application Support/Aspectra/config.json`.
+
+<details>
+<summary>View configuration example and advanced settings</summary>
 
 ```json
 {
@@ -85,65 +108,48 @@ Configuration file: `~/Library/Application Support/Aspectra/config.json`.
 }
 ```
 
-Restart the app after editing `modes` or the limits. `maxPixels` controls the total logical pixel budget, while `maxWidth` and `maxHeight` limit each axis. `language` accepts `en` (default) or `zh-Hans`; `showResolution` defaults to `true` and controls the resolution text beside the menu-bar icon.
+Restart the app after editing `modes` or the limits. `language` accepts `en` or `zh-Hans`; `showResolution` controls the resolution text beside the menu-bar icon.
+
+</details>
 
 ## Remote Desktop Notes
 
-- Remote desktop software commonly uses ScreenCaptureKit and generally captures the **main display** first. Aspectra therefore makes its virtual display main by default.
-- Keep displays in **extended** mode. Do not use macOS mirroring or “show only on one display.”
-- The virtual display exists only in a logged-in user session. It is not available at the FileVault preboot screen.
-- If your client supports disconnect locking or automatic unlock, configure those features according to your security requirements.
-
-## Limitations and Security
-
-- **Private API:** macOS upgrades can change or remove `CGVirtualDisplay` behavior. Revalidate after upgrading.
-- **4K cost:** 4K HiDPI uses roughly 33–37 million backing pixels. For everyday remote use, 1680×1050 to 2560×1440 is usually more practical.
-- **Display lifetime:** quitting Aspectra or logging out removes the virtual display and can move windows to another available display.
-- **Avoid unnecessary recreation:** changing modes does not recreate the display, but explicit recreation and wake recovery can restart remote capture.
-- **Headless reboot validation:** both a normal cold reboot and controlled power-loss recovery have been validated on the development Mac, including automatic startup, virtual-display creation, and remote-desktop reconnection. Other hardware and OS environments remain unverified.
-
-For unattended reboots, power-loss recovery, FileVault, and automatic login, see the **optional advanced guide** below. Those settings are **not required for normal installation**.
+- Aspectra makes its virtual display the macOS main display by default because many remote desktop clients capture the main display first.
+- Keep displays in **extended** mode, not mirroring.
+- The virtual display exists only in a logged-in user session; it is unavailable at the FileVault preboot screen.
+- Quitting Aspectra or logging out removes the virtual display. Normal mode switching does not recreate it.
+- Optional FileVault, automatic-login, and power-recovery settings are **not required for normal installation**.
 
 ## Build from Source
 
 ```bash
-# From the repository root
+git clone https://github.com/ferrisching/aspectra.git
+cd aspectra
+
 ./build.sh        # Build build/Aspectra.app and build/displayinfo
-./install.sh      # Install to ~/Applications and enable per-user login launch
+./install.sh      # Install to ~/Applications and enable login launch
 ./uninstall.sh    # Remove the app and LaunchAgent
 ./package.sh      # Generate DMG, ZIP, and SHA256SUMS in dist/
 ```
 
-For temporary use, run `open -g build/Aspectra.app` without installing the LaunchAgent.
+For temporary use without installing a LaunchAgent, run `open -g build/Aspectra.app`.
 
-## Advanced Guides and Project Documents
+## Documentation
 
 - **Optional headless configuration:** [English](docs/HEADLESS.md) · [简体中文](docs/HEADLESS.zh-CN.md)
-- **Validation record and remaining checks:** [English](docs/TESTING.md) · [简体中文](docs/TESTING.zh-CN.md)
-- **Maintainer release workflow (source repository):** `RELEASING.md`
+- **Validation record:** [English](docs/TESTING.md) · [简体中文](docs/TESTING.zh-CN.md)
 - **Release notes:** [English](RELEASE_NOTES.md) · [简体中文](RELEASE_NOTES.zh-CN.md)
+- **Maintainer release workflow (source repository):** `RELEASING.md`
 
-## Implementation Notes
+<details>
+<summary>Implementation notes</summary>
 
 Aspectra declares both a 1x and a 2x `CGVirtualDisplayMode` for every logical size, then sets `hiDPI = 1`. WindowServer derives the corresponding HiDPI mode. Mode changes use the public `CGConfigureDisplayWithDisplayMode` API without recreating the virtual display.
 
 Core implementation: `Sources/VirtualDisplay.m` and `Sources/AppDelegate.m`.
 
-## Project Layout
-
-```
-Sources/                 App and virtual-display implementation
-Resources/               App icon, menu icon, and SVG sources
-docs/                    Advanced guides and validation records
-package/                 Installer, uninstaller, and install instructions
-build.sh                 Build the app
-package.sh               Build DMG/ZIP packages
-release-gh.sh            Create GitHub Releases
-RELEASING.md             Maintainer release checklist
-README.md                Default English documentation
-README.zh-CN.md          Simplified Chinese documentation
-```
+</details>
 
 ## License
 
-MIT License, Copyright (c) 2026 ferrisching. See [LICENSE](LICENSE). The source-repository file `Resources/logo.svg` is provided under the same license.
+MIT License, Copyright (c) 2026 ferrisching. See [LICENSE](LICENSE).
