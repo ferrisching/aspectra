@@ -18,7 +18,7 @@ usage() {
   cat <<EOF
 Usage: ./release-gh.sh [options]
 
-  --tag <tag>      Release tag (default: v<VERSION>, e.g. v1.0.0)
+  --tag <tag>      Release tag (default: v<VERSION>, e.g. v1.0.1)
   --repo <owner/name>  GitHub repo; otherwise use the current git remote
   --publish        Publish directly instead of creating a draft
   --yes            Skip the confirmation prompt

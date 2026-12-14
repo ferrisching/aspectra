@@ -65,6 +65,19 @@ App 当前为 ad-hoc 签名。由于没有 Developer ID 签名和公证，`spctl
 - 关闭该选项后只保留菜单栏图标，重新开启后恢复分辨率文字。
 - 两项设置都会写入 `config.json`，并在启动时恢复。
 
+## 拖拽安装与 LaunchAgent 测试
+
+- 最终 DMG 和 ZIP 中的二进制均显示 `minos 14.0`；构建和打包脚本会强制检查 deployment target 与签名。
+- 对包含错误 Label 和参数类型的损坏 plist，App 能无崩溃地修复；会移除 `Disabled`、`Program`、`BundleProgram` 冲突及未知键，只保留安全的 `StandardOutPath` 可选项。
+- 卸载辅助逻辑拒绝删除 plist 路径上的目录，目录中的标记文件得到保留。
+- 遇到已挂载的同名卷宗时，打包会中止并保留原卷宗。
+- 从源码 `build/` 目录或直接运行 DMG 中的 App 均不会创建 LaunchAgent。
+- 将 DMG 中的 App 复制到 `~/Applications` 并启动后，创建了有效的 LaunchAgent，包含实际安装路径且 `RunAtLoad = true`。
+- 首次手动启动不会通过 bootstrap 产生重复实例；另行执行 `launchctl bootstrap` 验证时只启动了一个进程。
+- App 内卸载确认流程会将 App 移入废纸篓、移除 LaunchAgent、停止进程，并保留 `config.json`。
+- 恢复 App 后再次启动能够重新创建 LaunchAgent。
+- 最终 DMG 可见项目只有 `Aspectra.app` 和 `Applications` 别名，包含品牌背景，左右图标位置对称。
+
 ## 部署前仍需完成的验证
 
 1. 对计划支持的每种远程桌面客户端分别做重启连接测试。

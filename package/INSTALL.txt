@@ -1,31 +1,41 @@
-Aspectra 1.0.0 — Installation Instructions
+Aspectra 1.0.1 — Installation Instructions
 
 [English](INSTALL.txt) | [简体中文](INSTALL.zh-CN.txt)
 
-1. Run Install.command.
-   If Gatekeeper blocks it the first time, right-click Install.command and choose Open.
+STANDARD DMG INSTALLATION
 
-2. The installer creates:
-   - App: ~/Applications/Aspectra.app
-   - Login launch: ~/Library/LaunchAgents/com.cheng.Aspectra.plist
-   - Configuration: ~/Library/Application Support/Aspectra/config.json
+1. Open Aspectra-1.0.1.dmg.
+2. Drag Aspectra.app to the Applications folder.
+3. Eject the DMG and open Aspectra.app from Applications.
+4. If Gatekeeper blocks the first launch, right-click Aspectra.app and choose Open. Only do this if you trust the source.
+5. On first launch from /Applications or ~/Applications, Aspectra automatically creates its per-user LaunchAgent. No administrator privileges are required.
 
-3. After installation, the menu bar shows the Aspectra icon and current logical resolution.
-   The virtual display is created automatically and is made the main display by default.
+Running directly from the DMG or a source folder does not create a LaunchAgent.
 
-4. Switch resolutions from the menu bar, or use:
-   open -g "aspectra://set/1920x1200"
-   open -g "aspectra://set/3840x2400"   # 4K 16:10
-   open -g "aspectra://set/2160x3840"   # 4K portrait
+ADVANCED ZIP INSTALLATION
 
-5. To uninstall, run Uninstall.command. The virtual display disappears when the app quits.
+For scripted or remote installation, unzip the package and run Install.command. The script installs:
 
-6. Gatekeeper: the app is ad-hoc signed and not notarized. Only open it if you trust the source.
-   Prefer right-clicking the app and choosing Open. Advanced users can alternatively run:
-   xattr -dr com.apple.quarantine "$HOME/Applications/Aspectra.app"
+- App: ~/Applications/Aspectra.app
+- Login launch: ~/Library/LaunchAgents/com.cheng.Aspectra.plist
+- Configuration: ~/Library/Application Support/Aspectra/config.json
 
-7. Aspectra uses a private macOS API to create a virtual display and is not distributed through the App Store.
-   Revalidate after a macOS upgrade. Quitting the app or logging out removes the virtual display.
+USAGE
 
-8. Optional unattended reboot and power-restoration configuration is documented in docs/HEADLESS.md.
-   Those security changes are not required for normal installation.
+Open the Aspectra menu-bar item and choose a resolution. The menu UI defaults to English; Simplified Chinese is available under Language. Show Resolution controls the resolution text beside the icon.
+
+You can also switch modes from Terminal:
+
+open -g "aspectra://set/1920x1200"
+open -g "aspectra://set/3840x2400"   # 4K 16:10
+open -g "aspectra://set/2160x3840"   # 4K portrait
+
+UNINSTALL
+
+Choose Uninstall Aspectra… in the app menu. This removes the LaunchAgent and moves the app to the Trash while retaining configuration.
+
+For a script-based installation, run Uninstall.command from the ZIP package instead.
+
+OPTIONAL HEADLESS CONFIGURATION
+
+Unattended reboot, automatic login, and power-recovery settings are optional and are not required for normal installation. See docs/HEADLESS.md in the ZIP package for advanced steps and safety notes.

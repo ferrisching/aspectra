@@ -1,48 +1,45 @@
-# Aspectra 1.0.0
+# Aspectra 1.0.1
 
 [English](RELEASE_NOTES.md) | [简体中文](RELEASE_NOTES.zh-CN.md)
 
-Aspectra is a macOS menu-bar utility for creating custom-aspect-ratio virtual displays with HiDPI (2x) rendering for remote desktop software.
+Aspectra is a macOS menu-bar utility that creates custom-aspect-ratio HiDPI (2x) virtual displays for headless Macs and remote desktop software.
 
 ## Highlights
 
-- Arbitrary aspect ratios from 1:2 to 3.6:1.
-- HiDPI rendering for every mode exposed by the app.
-- Logical resolutions from 800×600 up to the 4K-class envelope.
-- Supports 3840×2160, 3840×2400, 2160×3840, and 2880×2880.
-- Menu-bar mode switching, custom resolutions, presets, and `aspectra://` automation.
-- Optional automatic main-display behavior and per-user login launch.
-- Default English UI with optional Simplified Chinese, plus a configurable resolution label in the menu bar.
+- Standard drag-to-Applications DMG with a clean branded installation window.
+- First launch from `/Applications` or `~/Applications` automatically creates the per-user LaunchAgent.
+- Running from the DMG or a source folder does not create a LaunchAgent.
+- New **Uninstall Aspectra…** menu action removes the LaunchAgent and moves the app to the Trash while retaining configuration.
+- English menu UI by default, optional Simplified Chinese, and configurable resolution text in the menu bar.
+- Custom HiDPI modes from 800×600 to the 4K-class envelope, including portrait and ultrawide layouts.
 
-## Installation
+## Install
 
-1. Download `Aspectra-1.0.0.dmg`.
-2. Mount it and run `Install.command`. If Gatekeeper blocks the script, right-click it and choose Open.
-3. The app installs to `~/Applications/Aspectra.app` with a per-user LaunchAgent.
-4. Run `Uninstall.command` to remove the app and LaunchAgent.
+1. Download and open `Aspectra-1.0.1.dmg`.
+2. Drag **Aspectra** to **Applications**, then eject the DMG.
+3. Open `Aspectra.app` from Applications. If Gatekeeper blocks it, right-click and choose **Open**.
+4. On first launch, Aspectra creates its LaunchAgent automatically.
 
-The ZIP package contains the same installer. See `INSTALL.txt` for detailed instructions and `README.md` for quick-start usage.
+For scripted installation, use the ZIP package and run `Install.command`. To uninstall, use the app’s **Uninstall Aspectra…** menu action or the ZIP’s `Uninstall.command`.
 
 ## Requirements
 
-- macOS 14 or later.
-- Validated only on Apple Silicon with macOS 27.2.1. Intel Macs and older macOS versions have not been verified; support across the full macOS 14+ range is not claimed.
-- Uses the private CoreGraphics `CGVirtualDisplay` API; future macOS compatibility is not guaranteed.
-- The menu UI defaults to English, with Simplified Chinese available under Language. Show Resolution is enabled by default and can hide the resolution text next to the menu-bar icon.
+- Target requirement: macOS 14 or later. Only Apple Silicon with macOS 27.2.1 has been validated; Intel Macs and older macOS versions have not been verified.
+- Uses the private CoreGraphics `CGVirtualDisplay` API and is not distributed through the Mac App Store.
+- The menu UI defaults to English, with Simplified Chinese available under Language.
 
 ## Known Limitations
 
-- The app is ad-hoc signed and not notarized with Developer ID. A downloaded copy may be blocked by Gatekeeper. Only open it if you trust the source; right-clicking and choosing Open is preferred.
-- 4K HiDPI uses roughly 33–37 million backing pixels and can be expensive for remote capture. For everyday remote use, 1680×1050 to 2560×1440 is recommended.
+- The app is ad-hoc signed and not notarized. Gatekeeper may block the first launch. Only open software from sources you trust.
+- 4K HiDPI can require roughly 33–37 million backing pixels; 1680×1050 to 2560×1440 is more practical for everyday remote use.
+- Future macOS releases may require changes because of the private API.
 - Quitting Aspectra or logging out removes the virtual display.
-- Both a normal cold reboot and controlled power-loss recovery have been validated on the development Mac, including automatic startup and remote-desktop reconnection. The optional headless guide is not an installation requirement.
-
-For unattended reboots, power restoration, FileVault, and automatic login, see `docs/HEADLESS.md`. For validation details and remaining checks, see `docs/TESTING.md`.
+- Normal cold reboot and controlled power-loss recovery have been validated on the development Mac. Other hardware, OS versions, and remote desktop clients remain unverified.
 
 ## Checksums
 
-To verify only the DMG you downloaded (the checksum file also lists the ZIP, which is not required):
+To verify only the DMG you downloaded:
 
 ```bash
-grep 'Aspectra-1.0.0.dmg$' SHA256SUMS-1.0.0.txt | shasum -a 256 -c -
+grep 'Aspectra-1.0.1.dmg$' SHA256SUMS-1.0.1.txt | shasum -a 256 -c -
 ```

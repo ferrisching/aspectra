@@ -19,14 +19,14 @@
 
 ## 下载
 
-### [下载 Aspectra 1.0.0 macOS 版](https://github.com/ferrisching/aspectra/releases/download/v1.0.0/Aspectra-1.0.0.dmg)
+### [下载 Aspectra 1.0.1 macOS 版](https://github.com/ferrisching/aspectra/releases/download/v1.0.1/Aspectra-1.0.1.dmg)
 
-[ZIP 安装包](https://github.com/ferrisching/aspectra/releases/download/v1.0.0/Aspectra-1.0.0.zip) · [SHA256 校验文件](https://github.com/ferrisching/aspectra/releases/download/v1.0.0/SHA256SUMS-1.0.0.txt) · [发布说明](https://github.com/ferrisching/aspectra/releases/tag/v1.0.0)
+[ZIP 安装包](https://github.com/ferrisching/aspectra/releases/download/v1.0.1/Aspectra-1.0.1.zip) · [SHA256 校验文件](https://github.com/ferrisching/aspectra/releases/download/v1.0.1/SHA256SUMS-1.0.1.txt) · [发布说明](https://github.com/ferrisching/aspectra/releases/tag/v1.0.1)
 
 **系统要求：** macOS 14 或更高版本 · Apple Silicon · MIT 免费开源。<br>
 **已验证配置：** Apple Silicon + macOS 27.2.1；其他 macOS 版本和 Intel Mac 尚未验证。
 
-> **Gatekeeper 提示：** 当前版本为 ad-hoc 签名且未公证。首次运行时，请右键 `Install.command` 并选择“打开”。请只安装来自可信来源的软件。
+> **Gatekeeper 提示：** 当前版本为 ad-hoc 签名且未公证。将 Aspectra 拖入“应用程序”后，首次运行时请右键 `Aspectra.app` 并选择“打开”。请只安装来自可信来源的软件。
 
 ## 为什么选择 Aspectra？
 
@@ -49,12 +49,15 @@
 
 ## 安装与使用
 
-1. 下载并挂载 DMG。
-2. 运行 **`Install.command`**；如果 Gatekeeper 拦截，右键并选择“打开”。
-3. 点击 Aspectra 菜单栏图标，选择需要的分辨率。
-4. 使用远程桌面客户端连接；如有需要，在客户端的屏幕列表中选择 `Aspectra`。
+<p><img src="docs/images/install-window.png" width="720" alt="Aspectra 拖拽到“应用程序”的安装窗口"></p>
 
-安装器会将 App 复制到 `~/Applications/Aspectra.app`，并启用用户级登录自启，不需要管理员权限。卸载时运行 DMG 中的 **`Uninstall.command**`。
+1. 下载并打开 DMG。
+2. 将 **Aspectra** 拖到 **Applications（应用程序）**，然后推出 DMG。
+3. 从“应用程序”打开 `Aspectra.app`；如果 Gatekeeper 拦截，右键并选择“打开”。
+4. 首次从 `/Applications` 或 `~/Applications` 启动时，Aspectra 会自己创建 LaunchAgent。直接从 DMG 或源码目录运行不会创建。
+5. 点击 Aspectra 菜单栏图标选择分辨率，再使用远程桌面客户端连接。
+
+卸载时在 App 菜单中选择 **Uninstall Aspectra… / 卸载 Aspectra…**。这会移除 LaunchAgent 并将 App 移入废纸篓，用户配置保留。ZIP 高级安装包也提供 `Uninstall.command`。
 
 App 运行时也可通过终端切档：
 

@@ -1,5 +1,6 @@
 #import "AppDelegate.h"
 #import "VirtualDisplayPrivate.h"
+#import "LoginLaunch.h"
 
 static NSString *const kDefaultModes[] = {
   @"800x600", @"1280x800", @"1680x1050", @"1920x1200", @"1920x1080",
@@ -111,6 +112,7 @@ static NSString *RDLanguageCode(RDInterfaceLanguage language) {
 - (void)recreateVirtualDisplay;
 - (void)workspaceDidWake:(NSNotification *)notification;
 - (void)setupStatusItem;
+- (void)ensureLaunchAgent;
 - (void)updateStatusItemTitle;
 - (void)handleURL:(NSURL *)url;
 - (void)showMessage:(NSString *)message;
@@ -124,6 +126,7 @@ static NSString *RDLanguageCode(RDInterfaceLanguage language) {
 - (void)menuSelectLanguage:(NSMenuItem *)item;
 - (void)menuRecreate:(id)sender;
 - (void)menuOpenConfigFolder:(id)sender;
+- (void)menuUninstall:(id)sender;
 - (void)menuQuit:(id)sender;
 @end
 
@@ -154,6 +157,7 @@ static NSString *RDLanguageCode(RDInterfaceLanguage language) {
 - (void)applicationDidFinishLaunching:(NSNotification *)notification {
   if (_modes.count == 0) [self loadConfiguration];
   [self setupStatusItem];
+  [self ensureLaunchAgent];
   [self createVirtualDisplay];
   [[[NSWorkspace sharedWorkspace] notificationCenter] addObserver:self
                                                           selector:@selector(workspaceDidWake:)
@@ -499,6 +503,21 @@ static NSString *RDLanguageCode(RDInterfaceLanguage language) {
   [self updateStatusItemTitle];
 }
 
+- (void)ensureLaunchAgent {
+  if (!RDIsInstalledApplication()) {
+    NSLog(@"Aspectra: not installed in Applications; login launch unchanged");
+    return;
+  }
+  NSError *error = nil;
+  if (!RDEnsureLaunchAgent(&error)) {
+    NSLog(@"Aspectra: unable to create LaunchAgent: %@", error);
+    [self showMessage:RDText(@"Aspectra could not enable login launch. You can continue using the app, or check the permissions of ~/Library/LaunchAgents.",
+                             @"无法启用登录自启。你仍可继续使用 App，也可以检查 ~/Library/LaunchAgents 的权限。")];
+    return;
+  }
+  NSLog(@"Aspectra: LaunchAgent is configured for the installed app");
+}
+
 - (void)updateStatusItemTitle {
   if (!_showResolution) {
     _statusItem.button.title = _statusItem.button.image ? @"" : @"Aspectra";
@@ -602,6 +621,11 @@ static NSString *RDLanguageCode(RDInterfaceLanguage language) {
   NSMenuItem *folderItem = [[NSMenuItem alloc] initWithTitle:RDText(@"Open Configuration Folder", @"打开配置文件目录") action:@selector(menuOpenConfigFolder:) keyEquivalent:@""];
   folderItem.target = self;
   [menu addItem:folderItem];
+
+  NSMenuItem *uninstallItem = [[NSMenuItem alloc] initWithTitle:RDText(@"Uninstall Aspectra…", @"卸载 Aspectra…") action:@selector(menuUninstall:) keyEquivalent:@""];
+  uninstallItem.target = self;
+  uninstallItem.enabled = RDIsInstalledApplication();
+  [menu addItem:uninstallItem];
 
   [menu addItem:[NSMenuItem separatorItem]];
   NSMenuItem *quitItem = [[NSMenuItem alloc] initWithTitle:[NSString stringWithFormat:@"%@ Aspectra", RDText(@"Quit", @"退出")] action:@selector(menuQuit:) keyEquivalent:@"q"];
@@ -712,6 +736,59 @@ static NSString *RDLanguageCode(RDInterfaceLanguage language) {
 
 - (void)menuOpenConfigFolder:(id)sender {
   [[NSWorkspace sharedWorkspace] openURL:[NSURL fileURLWithPath:[self configurationDirectory] isDirectory:YES]];
+}
+
+- (void)menuUninstall:(id)sender {
+  if (!RDIsInstalledApplication()) {
+    [self showMessage:RDText(@"Install Aspectra in /Applications or ~/Applications before using uninstall.",
+                             @"请先将 Aspectra 安装到 /Applications 或 ~/Applications，再使用卸载功能。")];
+    return;
+  }
+
+  NSAlert *alert = [[NSAlert alloc] init];
+  alert.messageText = RDText(@"Uninstall Aspectra?", @"确定卸载 Aspectra？");
+  alert.informativeText = RDText(@"The app will quit, its LaunchAgent will be removed, and the app will be moved to the Trash. Your configuration will be kept.",
+                                 @"App 将退出，LaunchAgent 会被移除，App 会移入废纸篓。用户配置将保留。");
+  [alert addButtonWithTitle:RDText(@"Uninstall", @"卸载")];
+  [alert addButtonWithTitle:RDText(@"Cancel", @"取消")];
+  [NSApp activateIgnoringOtherApps:YES];
+  if ([alert runModal] != NSAlertFirstButtonReturn) return;
+
+  NSError *error = nil;
+  if (!RDRemoveLaunchAgent(&error)) {
+    [self showMessage:[NSString stringWithFormat:@"%@ %@",
+                       RDText(@"Unable to remove the LaunchAgent:", @"无法移除 LaunchAgent："), error.localizedDescription]];
+    return;
+  }
+
+  NSURL *bundleURL = [[NSBundle mainBundle] bundleURL];
+  [[NSWorkspace sharedWorkspace] recycleURLs:@[bundleURL] completionHandler:^(NSDictionary *newURLs, NSError *error) {
+    dispatch_async(dispatch_get_main_queue(), ^{
+      if (error) {
+        NSError *restoreError = nil;
+        BOOL restored = RDEnsureLaunchAgent(&restoreError);
+        if (!restored) {
+          NSLog(@"Aspectra: unable to restore LaunchAgent after failed Trash operation: %@", restoreError);
+          [self showMessage:[NSString stringWithFormat:@"%@ %@ %@",
+                             RDText(@"The app could not be moved to the Trash, and the LaunchAgent could not be restored:",
+                                    @"App 无法移入废纸篓，LaunchAgent 也无法恢复："), error.localizedDescription, restoreError.localizedDescription]];
+        } else {
+          [self showMessage:[NSString stringWithFormat:@"%@ %@",
+                             RDText(@"The app could not be moved to the Trash. The LaunchAgent was restored:",
+                                    @"App 无法移入废纸篓，LaunchAgent 已恢复："), error.localizedDescription]];
+        }
+        return;
+      }
+      NSError *bootoutError = nil;
+      if (!RDBootoutLaunchAgent(&bootoutError)) {
+        [self showMessage:[NSString stringWithFormat:@"%@ %@",
+                           RDText(@"The app was moved to the Trash and its plist was removed, but the running service could not be stopped:",
+                                  @"App 已移入废纸篓且 plist 已删除，但正在运行的服务无法停止："), bootoutError.localizedDescription]];
+        return;
+      }
+      [NSApp terminate:nil];
+    });
+  }];
 }
 
 - (void)menuQuit:(id)sender {

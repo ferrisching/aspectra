@@ -19,14 +19,14 @@ Create a sharp, correctly proportioned remote desktop on a headless Mac — **wi
 
 ## Download
 
-### [Download Aspectra 1.0.0 for macOS](https://github.com/ferrisching/aspectra/releases/download/v1.0.0/Aspectra-1.0.0.dmg)
+### [Download Aspectra 1.0.1 for macOS](https://github.com/ferrisching/aspectra/releases/download/v1.0.1/Aspectra-1.0.1.dmg)
 
-[ZIP package](https://github.com/ferrisching/aspectra/releases/download/v1.0.0/Aspectra-1.0.0.zip) · [SHA256 checksums](https://github.com/ferrisching/aspectra/releases/download/v1.0.0/SHA256SUMS-1.0.0.txt) · [Release notes](https://github.com/ferrisching/aspectra/releases/tag/v1.0.0)
+[ZIP package](https://github.com/ferrisching/aspectra/releases/download/v1.0.1/Aspectra-1.0.1.zip) · [SHA256 checksums](https://github.com/ferrisching/aspectra/releases/download/v1.0.1/SHA256SUMS-1.0.1.txt) · [Release notes](https://github.com/ferrisching/aspectra/releases/tag/v1.0.1)
 
 **Requirements:** macOS 14 or later · Apple Silicon · Free and open source under MIT.<br>
 **Validated configuration:** macOS 27.2.1 on Apple Silicon; other macOS versions and Intel Macs have not been verified.
 
-> **Gatekeeper note:** the current release is ad-hoc signed and not notarized. On first launch, right-click `Install.command` and choose **Open**. Only install software from sources you trust.
+> **Gatekeeper note:** the current release is ad-hoc signed and not notarized. After dragging Aspectra to Applications, right-click `Aspectra.app` and choose **Open** on first launch. Only install software from sources you trust.
 
 ## Why Aspectra?
 
@@ -49,12 +49,15 @@ Create a sharp, correctly proportioned remote desktop on a headless Mac — **wi
 
 ## Install and Start
 
-1. Download and mount the DMG.
-2. Run **`Install.command`**. If Gatekeeper blocks it, right-click and choose **Open**.
-3. Open the Aspectra menu-bar item and choose a resolution.
-4. Connect with your remote desktop client and select `Aspectra` if the client asks for a display.
+<p><img src="docs/images/install-window.png" width="720" alt="Aspectra drag-to-Applications installation window"></p>
 
-The installer copies the app to `~/Applications/Aspectra.app` and enables per-user login launch. No administrator privileges are required. To remove it, run **`Uninstall.command`** from the DMG.
+1. Download and open the DMG.
+2. Drag **Aspectra** to **Applications**, then eject the DMG.
+3. Open `Aspectra.app` from Applications. If Gatekeeper blocks it, right-click and choose **Open**.
+4. On first launch from `/Applications` or `~/Applications`, Aspectra creates its own LaunchAgent. Running from the DMG or a source folder does not create one.
+5. Open the Aspectra menu-bar item and choose a resolution, then connect with your remote desktop client.
+
+To uninstall, choose **Uninstall Aspectra…** in the app menu. This removes the LaunchAgent and moves the app to the Trash while retaining your configuration. The ZIP package also includes `Uninstall.command` for script-based installation.
 
 Switch resolutions from Terminal while the app is running:
 

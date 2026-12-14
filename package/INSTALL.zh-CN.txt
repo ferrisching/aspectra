@@ -1,31 +1,41 @@
-Aspectra 1.0.0 — 安装说明
+Aspectra 1.0.1 — 安装说明
 
 [English](INSTALL.txt) | [简体中文](INSTALL.zh-CN.txt)
 
-1. 双击 Install.command。
-   第一次运行时若被 Gatekeeper 拦截：右键 Install.command → 打开。
+标准 DMG 安装
 
-2. 安装内容：
-   - App: ~/Applications/Aspectra.app
-   - 登录自启: ~/Library/LaunchAgents/com.cheng.Aspectra.plist
-   - 配置: ~/Library/Application Support/Aspectra/config.json
+1. 打开 Aspectra-1.0.1.dmg。
+2. 将 Aspectra.app 拖到“应用程序”文件夹。
+3. 推出 DMG，然后从“应用程序”打开 Aspectra.app。
+4. 如果首次启动被 Gatekeeper 拦截，请右键 Aspectra.app 并选择“打开”。请只在信任来源时执行。
+5. 首次从 /Applications 或 ~/Applications 启动时，Aspectra 会自动创建用户级 LaunchAgent，不需要管理员权限。
 
-3. 安装后菜单栏会出现当前分辨率，虚拟屏自动设为主屏。
+直接从 DMG 或源码目录运行不会创建 LaunchAgent。
 
-4. 切换分辨率：
-   open -g "aspectra://set/1920x1200"
-   open -g "aspectra://set/3840x2400"   # 4K 16:10
-   open -g "aspectra://set/2160x3840"   # 4K 竖屏
-   也可以直接用菜单栏。
+高级 ZIP 安装
 
-5. 卸载：双击 Uninstall.command。
+需要脚本化或远程安装时，解压后运行 Install.command。脚本会安装：
 
-6. 如果 App 被系统隔离（下载的 DMG 可能出现），请仅在信任来源时打开：
-   优先右键 Aspectra.app → 打开；高级用户也可执行
-   xattr -dr com.apple.quarantine "$HOME/Applications/Aspectra.app"
+- App：~/Applications/Aspectra.app
+- 登录自启：~/Library/LaunchAgents/com.cheng.Aspectra.plist
+- 配置：~/Library/Application Support/Aspectra/config.json
 
-7. 本 App 使用 macOS 私有 API 创建虚拟屏，未上架 App Store；
-   macOS 大版本升级后需重新验证；退出 App 或注销会移除虚拟屏。
+使用方法
 
-8. 无人值守重启、自动登录和断电后来电自动开机属于可选高级配置，并非安装必需步骤。
-   详细步骤、安全说明和验收命令见 docs/HEADLESS.zh-CN.md。
+点击 Aspectra 菜单栏图标并选择分辨率。菜单默认英文，可在 Language / 语言 中切换为简体中文；“显示分辨率 / Show Resolution”控制是否在图标后显示分辨率。
+
+也可以通过终端切档：
+
+open -g "aspectra://set/1920x1200"
+open -g "aspectra://set/3840x2400"   # 4K 16:10
+open -g "aspectra://set/2160x3840"   # 4K 竖屏
+
+卸载
+
+在 App 菜单中选择“卸载 Aspectra… / Uninstall Aspectra…”。这会移除 LaunchAgent 并将 App 移入废纸篓，用户配置保留。
+
+如果通过脚本安装，也可以运行 ZIP 包中的 Uninstall.command。
+
+可选无头配置
+
+无人值守重启、自动登录和断电恢复属于可选高级配置，并非正常安装的必要步骤。详细步骤和安全说明见 ZIP 包中的 docs/HEADLESS.zh-CN.md。

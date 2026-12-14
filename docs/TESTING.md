@@ -65,6 +65,19 @@ The app is ad-hoc signed. `spctl --assess` rejects it because it has no Develope
 - Disabling it leaves only the menu-bar icon; re-enabling restores the resolution text.
 - Both settings persist in `config.json` and are restored on launch.
 
+## Drag Installation and LaunchAgent Tests
+
+- Both the final DMG and ZIP binaries report `minos 14.0`; the build and package scripts enforce the deployment target and verify the signature.
+- Malformed plists with wrong labels and argument types were repaired without crashing. `Disabled`, `Program`, and `BundleProgram` conflicts were removed, unknown keys were dropped, and a safe `StandardOutPath` key was preserved.
+- The uninstall helper refused to delete a directory at the plist path, preserving its marker file.
+- Packaging aborted on an already-mounted same-named volume and left that volume mounted.
+- Running from the source `build/` directory or directly from the mounted DMG did not create a LaunchAgent.
+- Copying the app from the DMG to `~/Applications` and launching it created a valid LaunchAgent with the installed executable path and `RunAtLoad = true`.
+- The first manual launch did not bootstrap a duplicate instance. A separate `launchctl bootstrap` check started exactly one process.
+- The in-app uninstall confirmation moved the app to the Trash, removed the LaunchAgent, stopped the process, and retained `config.json`.
+- Restoring the app and launching it again recreated the LaunchAgent successfully.
+- The final DMG contains only `Aspectra.app` and an `Applications` alias as visible items, with a branded background and symmetric icon positions.
+
 ## Remaining Validation Before Relying on Deployment
 
 1. Repeat the reboot test for each remote desktop client you intend to support.

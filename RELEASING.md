@@ -14,6 +14,8 @@ This document is for maintainers preparing a public Aspectra release. It is not 
 - Validate the app UI and menu-bar icon on the target macOS version.
 - Run `bash -n` on all shell scripts and `plutil -lint Info.plist`.
 - Verify the app with `codesign --verify --deep --strict build/Aspectra.app`.
+- Verify `vtool -show-build build/Aspectra.app/Contents/MacOS/Aspectra` reports `minos 14.0`.
+- Ensure no same-named DMG volume is mounted before running `package.sh`; packaging aborts rather than detaching an existing volume.
 - Confirm that the packaged README links to `https://github.com/ferrisching/aspectra/releases` before running `package.sh`.
 
 ## Build Packages
@@ -31,7 +33,7 @@ From the repository root:
 - `dist/Aspectra-<version>.zip`
 - `dist/SHA256SUMS-<version>.txt`
 
-The DMG includes the app, installer and uninstaller, English and Chinese installation instructions, release notes, both README languages, advanced documentation, license, and icon resources.
+The DMG contains only `Aspectra.app`, an `Applications` drop target, and hidden layout resources. The advanced ZIP contains the app, installer and uninstaller, bilingual installation instructions, release notes, both README languages, advanced documentation, license, and icon resources.
 
 Verify checksums:
 
@@ -40,7 +42,7 @@ cd dist
 shasum -a 256 -c SHA256SUMS-<version>.txt
 ```
 
-Mount the DMG and test installation and uninstallation before uploading it.
+Mount the DMG and verify the centered drag-install layout. Test first-launch LaunchAgent creation and the in-app uninstall flow before uploading it.
 
 ## Create a GitHub Release
 
@@ -52,15 +54,15 @@ The release script defaults to a **draft** release. It uploads release assets bu
 ./release-gh.sh --repo OWNER/REPO --publish
 ```
 
-If a GitHub remote is already configured, `--repo` can be omitted. The equivalent manual command for version 1.0.0 is:
+If a GitHub remote is already configured, `--repo` can be omitted. The equivalent manual command for version 1.0.1 is:
 
 ```bash
 ./package.sh
-gh release create v1.0.0 \
-  dist/Aspectra-1.0.0.dmg \
-  dist/Aspectra-1.0.0.zip \
-  dist/SHA256SUMS-1.0.0.txt \
-  --title "Aspectra 1.0.0" \
+gh release create v1.0.1 \
+  dist/Aspectra-1.0.1.dmg \
+  dist/Aspectra-1.0.1.zip \
+  dist/SHA256SUMS-1.0.1.txt \
+  --title "Aspectra 1.0.1" \
   --notes-file RELEASE_NOTES.md
 ```
 

@@ -1,50 +1,45 @@
-# Aspectra 1.0.0
+# Aspectra 1.0.1
 
 [English](RELEASE_NOTES.md) | [简体中文](RELEASE_NOTES.zh-CN.md)
 
-macOS 菜单栏工具：创建任意比例、全部 HiDPI（2x）的虚拟显示器，供远程桌面软件使用。
+Aspectra 是一款 macOS 菜单栏工具，可创建自定义长宽比、全部 HiDPI（2x）的虚拟显示器，供无头 Mac 和远程桌面软件使用。
 
-## 功能
+## 本次更新
 
-- 任意长宽比（限制在 1:2 ～ 3.6:1，避免细长条）
-- 全部档位 HiDPI；自定义分辨率也会校验 HiDPI
-- 最小 800×600，最大 4K 级：
-  - 3840×2160（4K UHD）
-  - 3840×2400（4K 16:10）
-  - 2160×3840（4K 竖屏）
-  - 2880×2880（方形）
-- 菜单栏切档 + `aspectra://` URL scheme + 登录自启
-- 虚拟屏可自动设为主屏，供远控软件默认抓取
-- 菜单默认英文、可切换简体中文；菜单栏分辨率文字可配置显示或隐藏
+- 改为标准拖拽到“应用程序”的 DMG，提供简洁的品牌安装窗口。
+- 首次从 `/Applications` 或 `~/Applications` 启动时，自动创建用户级 LaunchAgent。
+- 直接从 DMG 或源码目录运行不会创建 LaunchAgent。
+- 新增“卸载 Aspectra… / Uninstall Aspectra…”菜单项，移除 LaunchAgent 并将 App 移入废纸篓，用户配置保留。
+- 菜单默认英文，可切换简体中文；菜单栏分辨率文字可配置显示或隐藏。
+- 支持 800×600 到 4K 级自定义 HiDPI 档位，包括竖屏和超宽屏布局。
 
 ## 安装
 
-1. 下载 `Aspectra-1.0.0.dmg`；
-2. 双击 `Install.command`（第一次可能需要在右键菜单里选“打开”）；
-3. 安装到 `~/Applications/Aspectra.app`，并创建用户级 LaunchAgent；
-4. 卸载：双击 DMG 里的 `Uninstall.command`。
+1. 下载并打开 `Aspectra-1.0.1.dmg`。
+2. 将 **Aspectra** 拖到 **Applications（应用程序）**，然后推出 DMG。
+3. 从“应用程序”打开 `Aspectra.app`；如果 Gatekeeper 拦截，右键并选择“打开”。
+4. 首次启动时，Aspectra 会自动创建 LaunchAgent。
 
-ZIP 版内容相同，解压后运行 `Install.command`。
+需要脚本化安装时，使用 ZIP 包并运行 `Install.command`。卸载时可使用 App 菜单中的“卸载 Aspectra…”，或 ZIP 包中的 `Uninstall.command`。
 
 ## 系统要求
 
-- macOS 14 或更高；开发和实测环境为 macOS 27.2.1 / Apple M6。
-- 使用 CoreGraphics 私有 API `CGVirtualDisplay` 创建虚拟屏，未上架 App Store。
-- 目前仅在 Apple Silicon（macOS 27.2.1）完成文中所列验证；Intel 和更早的 macOS 未验证，不表示已支持整个 macOS 14+ 范围。
-- 菜单默认使用英文，可在 Language / 语言 中切换为简体中文；菜单栏默认显示分辨率，也可关闭后仅显示图标。
+- 目标系统要求为 macOS 14 或更高版本。目前仅在 Apple Silicon（macOS 27.2.1）完成验证；Intel 和更早的 macOS 尚未验证。
+- 使用 CoreGraphics 私有 API `CGVirtualDisplay`，不通过 Mac App Store 分发。
+- 菜单默认英文，可在 Language / 语言 中切换为简体中文。
 
 ## 已知限制
 
-- App 为 ad-hoc 签名，未做 Developer ID 签名/公证；从网络下载后首次打开可能被 Gatekeeper 拦截。请仅在信任来源时右键 App → 打开；高级隔离属性处理方法见 `INSTALL.zh-CN.txt`。
-- 4K 档位 backing 约 3300 万～3700 万像素，远控软件编码压力较大；日常远控建议 1680×1050 ～ 2560×1440。
-- 依赖私有 API，macOS 大版本升级后可能需要重新适配。
+- App 为 ad-hoc 签名，未做 Developer ID 签名或公证，首次打开可能被 Gatekeeper 拦截。请只在信任来源时打开。
+- 4K HiDPI 约需 3300 万～3700 万个 backing 像素，日常远控建议使用 1680×1050 ～ 2560×1440。
+- 依赖私有 API，未来 macOS 版本可能需要适配。
 - 退出 Aspectra 或注销会移除虚拟屏。
-- 开发机已验证正常冷重启和受控断电恢复，均可自动启动、创建虚拟屏并恢复远程连接。无人值守高级配置见 `docs/HEADLESS.zh-CN.md`，并非安装必需步骤。
+- 开发机已验证正常冷重启和受控断电恢复；其他硬件、系统版本和远程桌面客户端仍未验证。
 
 ## 校验
 
-```bash
-grep 'Aspectra-1.0.0.dmg$' SHA256SUMS-1.0.0.txt | shasum -a 256 -c -
-```
+只校验已下载的 DMG：
 
-该校验文件同时列出 DMG 和 ZIP；以上命令只校验已下载的 DMG，不要求同时下载 ZIP。
+```bash
+grep 'Aspectra-1.0.1.dmg$' SHA256SUMS-1.0.1.txt | shasum -a 256 -c -
+```
