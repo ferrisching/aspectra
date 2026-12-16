@@ -75,6 +75,20 @@ open -g "aspectra://set/2160x3840"   # 4K portrait
 - **Headless recovery:** both a normal cold reboot and controlled power-loss recovery have been validated on the development Mac, including automatic startup and remote-desktop reconnection.
 - **Private API:** Aspectra uses CoreGraphics `CGVirtualDisplay`; future macOS releases may require changes.
 
+## MacBook Clamshell Use (Experimental)
+
+Aspectra can be evaluated on Apple Silicon MacBooks used with the lid closed, but **MacBook hardware and clamshell operation have not been validated**.
+
+Aspectra does not prevent sleep or override lid-close behavior. macOS may require a power adapter and external input devices, and some models may require a physical display to remain awake.
+
+Before relying on clamshell use:
+
+1. Connect power and ensure adequate ventilation.
+2. Confirm that the remote desktop service starts at login and that sleep settings do not interrupt remote access. Do not disable sleep globally just to use Aspectra.
+3. Keep `autoMain = true` for remote capture, or set it to `false` if the built-in display should remain primary for local use.
+4. Test connection after closing the lid, recovery after reopening it, a cold reboot, and power restoration.
+
+Do not change FileVault or automatic-login settings just for clamshell use. Configure unattended startup only when that behavior is actually required, using the optional headless guide below.
 For everyday remote use, **1680×1050 to 2560×1440** is usually more practical than 4K HiDPI, which can require roughly 33–37 million backing pixels.
 
 ## Configuration

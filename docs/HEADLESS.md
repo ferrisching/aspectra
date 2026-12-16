@@ -98,7 +98,23 @@ The output should be `autorestart 1`.
 
 This setting applies to **unexpected power loss followed by power restoration**. It does not power on the Mac after a normal shutdown. Do not use a smart plug to cut power as a routine reboot method. Routers and switches must also recover before remote access can return. Use a UPS where reliability matters.
 
-## 5. Perform a Real Reboot Acceptance Test
+## 5. Evaluate MacBook Clamshell Use (Experimental)
+
+MacBook hardware and clamshell operation have not been validated. Aspectra does not prevent sleep or override lid-close behavior.
+
+macOS closed-display behavior depends on the model and environment. A power adapter and external keyboard or mouse may be required, and some configurations may require a physical display to remain awake. A virtual display must not be assumed to replace that requirement.
+
+Before unattended clamshell use:
+
+1. Connect power and ensure ventilation.
+2. Confirm that the remote desktop service starts at login.
+3. Review **System Settings → Energy**. Do not globally disable sleep merely to use Aspectra; any change should be limited to the power-adapter scenario and restored if it is no longer needed.
+4. Inspect current power settings with `pmset -g custom` before making changes.
+5. Test remote access immediately after closing the lid, after a longer sleep interval, after reopening the lid, after a cold reboot, and after power restoration.
+
+Do not disable FileVault or enable automatic login solely for clamshell use. Those settings belong only to the unattended-startup scenario described earlier.
+
+## 6. Perform a Real Reboot Acceptance Test
 
 **Development-machine status:** a normal cold reboot with automatic login, LaunchAgent startup, virtual-display creation, and remote-desktop reconnection has been validated. Controlled power-loss recovery has also been validated: after power was restored, the Mac started automatically and remote access returned.
 

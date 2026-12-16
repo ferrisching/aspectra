@@ -81,8 +81,9 @@ The app is ad-hoc signed. `spctl --assess` rejects it because it has no Develope
 ## Remaining Validation Before Relying on Deployment
 
 1. Repeat the reboot test for each remote desktop client you intend to support.
-2. Validate older macOS versions and Intel Macs before claiming support for them.
-3. Visually confirm the menu-bar icon and menu behavior on the target macOS version.
+2. Validate Apple Silicon MacBook clamshell behavior, including lid-close sleep/wake, whether external input devices or a physical display are required, cold reboot, and power restoration.
+3. Validate older macOS versions and Intel Macs before claiming support for them.
+4. Visually confirm the menu-bar icon and menu behavior on the target macOS version.
 
 ## Technical References
 
