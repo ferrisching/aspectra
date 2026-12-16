@@ -89,6 +89,26 @@ Before relying on clamshell use:
 4. Test connection after closing the lid, recovery after reopening it, a cold reboot, and power restoration.
 
 Do not change FileVault or automatic-login settings just for clamshell use. Configure unattended startup only when that behavior is actually required, using the optional headless guide below.
+### Verify Sleep and Remote Recovery
+
+A failed remote connection alone does **not** prove that the Mac entered sleep. Test from another device, then inspect sleep/wake records after reopening the lid.
+
+1. Before closing the lid, confirm that the remote desktop connection works and that Aspectra is running.
+2. Close the lid for about 2 minutes and reconnect. Wait another 15 minutes and retry to catch delayed sleep.
+3. After reopening the lid, inspect the records:
+
+```bash
+pmset -g log | grep -E "Sleep|Wake|Lid" | tail -30
+pgrep -x Aspectra
+launchctl print "gui/$(id -u)/com.cheng.Aspectra"
+```
+
+4. `Sleep` entries around the lid-close time indicate sleep/wake behavior. If there are no such entries, investigate the network and remote desktop service instead. Confirm the resolution, main-display state, and remote capture after reconnecting.
+5. If unattended use is required, test a cold reboot and power restoration separately from the lid-close test.
+
+### Share Your Results
+
+If clamshell use works on your MacBook, or if you encounter a problem, please [open a GitHub issue](https://github.com/ferrisching/aspectra/issues/new). Include your MacBook model and chip, macOS version, remote desktop client, power and external-device setup, sleep settings, lid-close duration, and the result. Relevant `pmset -g log` lines are especially useful. Redact personal information, passwords, and device identifiers.
 For everyday remote use, **1680×1050 to 2560×1440** is usually more practical than 4K HiDPI, which can require roughly 33–37 million backing pixels.
 
 ## Configuration
